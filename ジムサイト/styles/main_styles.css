@@ -1,0 +1,1291 @@
+@charset "UTF-8";
+
+/* ====================================
+   ベース設定（ここだけは必須！）
+   ==================================== */
+body {
+    background-color: #111111; /* 全体を黒に */
+    color: #ffffff; /* 文字を白に */
+    font-family: "Noto Sans JP", sans-serif; /* ゴシック体 */
+    line-height: 1.6;
+}
+
+/* リンクの初期設定（青色を消す） */
+a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover {
+    color: #eaff00; /* ホバー時は蛍光イエロー */
+    text-decoration: none;
+}
+
+/* 画像をレスポンシブに */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ====================================
+   Bootstrapの上書き・調整
+   ==================================== */
+/* コンテナの幅調整（必要なら） */
+.container {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* ====================================
+   ジム専用デザインパーツ
+   ==================================== */
+/* 見出し（英語） */
+.home_title {
+    font-family: 'Oswald', sans-serif; /* Google Fonts読み込み必要 */
+    font-size: 3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+/* 見出し（日本語サブ） */
+.home_title_sub {
+    font-size: 1.2rem;
+    color: #eaff00; /* 蛍光イエロー */
+    margin-bottom: 2rem;
+    font-weight: bold;
+}
+
+/* ボタン（四角く、強く） */
+.btn {
+    border-radius: 0 !important; /* 丸角を廃止 */
+}
+/* ====================================
+   ジム仕様カルーセル設定
+   ==================================== */
+
+/* カルーセル画像の高さ調整（PCでデカすぎないように） */
+.gym-slide-img {
+    height: 80vh; /* 画面の80%の高さ */
+    object-fit: cover; /* 画像を歪ませずにトリミング */
+}
+
+/* 画像を暗くする黒いフィルター */
+.carousel-item {
+    position: relative;
+}
+.gym-slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* 黒色50%透過 */
+    z-index: 1; /* 画像より手前 */
+}
+
+/* キャプション（文字）のデザイン */
+.gym-caption {
+    z-index: 2; /* フィルターより手前 */
+    bottom: 50%; /* 上下中央に配置 */
+    transform: translateY(50%); /* 微調整 */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* 文字の影を強く */
+}
+
+/* タイトル（英語） */
+.gym-slide-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4rem; /* めっちゃ大きく */
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+/* 説明文（日本語） */
+.gym-slide-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #f0f0f0;
+    margin-bottom: 1.5rem;
+}
+
+/* ハイライト文字（キャンペーンなど） */
+.gym-highlight {
+    color: #eaff00; /* 蛍光イエロー */
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* ボタンデザイン（再掲） */
+.gym-btn-primary {
+    background-color: #eaff00;
+    color: #000;
+    border: none;
+    border-radius: 0; /* 角丸なし */
+    padding: 12px 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+.gym-btn-primary:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* --- スマホ対応（レスポンシブ） --- */
+@media screen and (max-width: 768px) {
+    .gym-slide-img {
+        height: 60vh; /* スマホは少し高さを抑える */
+    }
+    .gym-slide-title {
+        font-size: 2.5rem; /* スマホではタイトルを少し小さく */
+    }
+    .gym-slide-text {
+        font-size: 0.9rem;
+    }
+}
+/* ========================
+   サムネイル画像の調整
+   ======================== */
+
+/* お知らせ（NEWS）の小さい画像 */
+.gym-news-thumb img {
+    width: 80px;      /* 横幅固定 */
+    height: 80px;     /* 高さ固定 */
+    object-fit: cover; /* はみ出た部分をトリミング */
+    border-radius: 4px; /* 少しだけ角を丸く */
+}
+
+/* キャンペーンの大きい画像 */
+.gym-campaign-item {
+    background-color: #222;
+    padding: 15px;
+    border-left: 5px solid #eaff00; /* 左に蛍光イエローの線 */
+}
+.gym-campaign-thumb img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.gym-campaign-title {
+    font-weight: bold; 
+    font-size: 1.2rem; 
+    color: #fff;
+    display: block;
+    margin-top: 10px;
+}
+
+/* プログラムの画像 */
+.gym-program-thumb img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+/* ========================
+   PROGRAM（日付デザイン）の改修
+   ======================== */
+
+/* 日付のボックス（蛍光イエロー） */
+.gym-date-box {
+    background-color: #eaff00; /* 蛍光イエロー */
+    color: #000; /* 文字は黒 */
+    text-align: center;
+    padding: 10px 5px;
+    font-family: 'Oswald', sans-serif; /* カッコいい英語フォント */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 80px; /* 画像と同じ高さに */
+}
+
+/* 月（APRなど） */
+.gym-month {
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+/* 日（20など） */
+.gym-day {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* タイトルリンクの色調整 */
+.news_post_small_title a {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1.4;
+    display: block;
+}
+.news_post_small_title a:hover {
+    color: #eaff00; /* ホバーで黄色に */
+}
+/* ========================
+   ヘッダー・フッター改修
+   ======================== */
+
+/* ヘッダー背景を黒に */
+.gym-header {
+    background-color: #000;
+    border-bottom: 1px solid #333;
+    position: fixed; /* 固定ヘッダーにする */
+    width: 100%;
+    z-index: 100;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* メニューの文字色 */
+.gym-nav-link {
+    color: #fff !important;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+.gym-nav-link:hover {
+    color: #eaff00 !important; /* ホバーで黄色 */
+}
+.gym-nav-link p {
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-bottom: 0;
+    font-family: "Noto Sans JP", sans-serif;
+}
+
+/* ロゴデザイン */
+.gym-logo-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    font-style: italic; /* 斜体でスピード感を出す */
+    border: 2px solid #fff;
+    padding: 2px 10px;
+}
+
+/* フッター */
+.gym-footer {
+    background-color: #000;
+    color: #fff;
+    padding-top: 60px;
+    padding-bottom: 20px;
+    border-top: 5px solid #eaff00; /* 上に黄色のライン */
+}
+.gym-text-yellow {
+    color: #eaff00;
+    font-weight: bold;
+}
+.gym-icon-small i {
+    color: #eaff00;
+}
+/* ========================
+   コース（プラン）カードのデザイン
+   ======================= */
+
+/* カード本体 */
+.gym-course-card {
+    background: #1a1a1a; /* 黒より少し明るいグレー */
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+.gym-course-card:hover {
+    border-color: #eaff00; /* ホバーで黄色い枠線 */
+    transform: translateY(-5px); /* 少し浮く */
+}
+
+/* カード内のタイトル */
+.course_title a {
+    color: #fff !important;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+.course_title a:hover {
+    color: #eaff00 !important;
+}
+
+/* カード内の本文 */
+.course_text p {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* VIEW MOREボタン */
+.gym-link-arrow {
+    background-color: transparent;
+    border: 1px solid #eaff00;
+    color: #eaff00;
+    padding: 8px 20px;
+    font-weight: bold;
+    font-family: 'Oswald', sans-serif;
+    transition: 0.3s;
+    display: inline-block;
+}
+.gym-link-arrow:hover {
+    background-color: #eaff00;
+    color: #000 !important;
+    text-decoration: none;
+}
+
+/* ページヘッダー（archive-course.php用） */
+.gym-page-header {
+    background-color: #000;
+    padding-top: 100px; /* ヘッダーの高さ分下げる */
+    padding-bottom: 40px;
+    text-align: center;
+}
+.gym-page-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    color: #fff;
+    font-weight: bold;
+}
+.gym-page-subtitle {
+    color: #eaff00;
+    font-weight: bold;
+}
+/* ========================
+   PLANS（コース）の文字調整
+   ======================== */
+
+/* カードの中身を全部センター寄せ */
+.gym-course-card .course_body {
+    text-align: center;
+    padding: 20px 15px; /* 余白を少し調整 */
+}
+
+/* タイトル（会員種別）を太く大きく */
+.gym-course-card .course_title a {
+    font-size: 1.5rem; /* 文字サイズアップ */
+    font-weight: 700;
+    display: block; /* ブロック要素にして幅いっぱいに */
+    margin-bottom: 10px;
+}
+
+/* 説明文（金額など） */
+.gym-course-card .course_text p {
+    font-size: 1rem;
+    color: #ddd; /* 文字色を明るく */
+    margin-bottom: 0;
+}
+/* ========================
+   カウンターエリア（数字）の完全修正版
+   ======================== */
+
+/* エリア全体の背景と余白 */
+.gym-section-counter {
+    background-color: #000;
+    padding: 80px 0; /* 上下の余白を広げてゆったりさせる */
+    color: #fff;
+    border-top: 1px solid #333;
+}
+
+/* 各項目の箱（ここが重要！強制的に真ん中にする） */
+.milestone {
+    display: flex;
+    justify-content: center; /* 横方向の真ん中 */
+    margin-bottom: 30px; /* スマホで縦並びになった時の余白 */
+}
+
+/* カウンターの中身 */
+.milestone_counter {
+    text-align: center; /* 文字を真ん中揃え */
+    width: 100%; /* 幅を確保 */
+}
+
+/* アイコン（人とか歯車とか） */
+.milestone_counter i {
+    color: #eaff00; /* 蛍光イエロー */
+    font-size: 40px; /* 少し大きく */
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;  /* 左右中央寄せのおまじない */
+    margin-right: auto; /* 左右中央寄せのおまじない */
+}
+
+/* 項目名（所属トレーナーなど） */
+.milestone_counter p {
+    color: #eaff00;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+/* 数字（12、4526など） */
+.milestone_number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem; /* インパクトある大きさに */
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+/* 単位（名、台など） */
+.milestone_count {
+    color: #aaa;
+    font-size: 1rem;
+    margin-left: 5px;
+    vertical-align: baseline;
+}
+
+/* --- スマホ調整 --- */
+@media screen and (max-width: 768px) {
+    .gym-section-counter {
+        padding: 60px 0 30px 0; /* スマホの時は少し詰め気味に */
+    }
+    
+    .milestone {
+        margin-bottom: 50px; /* 縦並びの時の間隔をしっかり空ける */
+        border-bottom: 1px dashed #333; /* 区切り線を入れると見やすい */
+        padding-bottom: 20px;
+    }
+    
+    /* 最後の1個だけ線と余白を消す */
+    .milestone:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+}
+/* ========================
+   カテゴリー一覧ページのデザイン
+   ======================== */
+
+/* 記事カード */
+.gym-news-card {
+    padding: 10px 0;
+}
+
+/* 小さい日付ボックス */
+.gym-date-box-small {
+    background: #222;
+    padding: 5px;
+    border: 1px solid #444;
+    color: #eaff00;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+}
+
+/* 記事タイトルリンク */
+.gym-archive-link {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff !important;
+}
+.gym-archive-link:hover {
+    color: #eaff00 !important;
+    text-decoration: none;
+}
+
+/* カテゴリラベル */
+.gym-cat-label {
+    background-color: #eaff00;
+    color: #000;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+/* 区切り線 */
+.gym-divider {
+    border-top: 1px dashed #333;
+    margin: 20px 0;
+}
+
+/* ------------------------
+   サイドバーの修正（真っ黒にする）
+   ------------------------ */
+.gym-sidebar {
+    background-color: #111;
+    padding: 20px;
+    border: 1px solid #333;
+}
+
+/* サイドバー内の文字色を強制的に白へ */
+.sidebar_title, 
+.sidebar_list li a,
+.sidebar_categories li a {
+    color: #fff !important;
+}
+
+/* サイドバーのタイトル */
+.sidebar_title {
+    color: #eaff00 !important; /* 黄色に */
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eaff00;
+    display: inline-block;
+}
+
+/* 検索フォーム */
+.search_input {
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+}
+.search_button {
+    background-color: #eaff00;
+    color: #000;
+    border: none;
+    font-weight: bold;
+}
+/* ========================
+   サイドバー（中身）のデザイン修正
+   ======================== */
+
+.gym-sidebar-item {
+    margin-bottom: 40px;
+}
+
+/* タイトル（SEARCH, CATEGORY...） */
+.gym-sidebar-title {
+    font-family: 'Oswald', sans-serif;
+    color: #eaff00; /* 蛍光イエロー */
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* リスト（カテゴリー・最新記事） */
+.sidebar_categories ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar_categories li {
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #333; /* 点線で区切る */
+    padding-bottom: 12px;
+}
+.sidebar_categories li a {
+    color: #fff !important; /* 文字は白 */
+    font-size: 0.95rem;
+    transition: 0.3s;
+    display: block;
+}
+.sidebar_categories li a:hover {
+    color: #eaff00 !important; /* ホバーで黄色 */
+    padding-left: 5px; /* 少し右に動く */
+}
+
+/* 検索フォームの微調整 */
+.search-form .form-control {
+    background-color: #222;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 0; /* 角丸なし */
+}
+.search-form .btn {
+    background-color: #eaff00;
+    color: #000;
+    border-radius: 0;
+    font-weight: bold;
+}
+/* ========================
+   404ページのデザイン
+   ======================== */
+
+.gym-404-container {
+    background-color: #111; /* 背景真っ黒 */
+    min-height: 70vh; /* 画面の7割くらいの高さを確保 */
+    display: flex;
+    align-items: center; /* 上下中央寄せ */
+    justify-content: center; /* 左右中央寄せ */
+    padding: 100px 0;
+}
+
+/* 404の巨大文字 */
+.gym-404-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10rem; /* めちゃくちゃ大きく */
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    
+    /* 文字の中を黒にして、周りに黄色い枠線をつけるテクニック */
+    color: #111; 
+    -webkit-text-stroke: 2px #eaff00; 
+}
+
+/* PAGE NOT FOUND */
+.gym-404-subtitle {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* 説明文 */
+.gym-404-text {
+    color: #aaa;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+    .gym-404-title {
+        font-size: 6rem; /* スマホでは少し小さく */
+    }
+}
+/* ========================
+   個別記事ページ（single.php）のデザイン
+   ======================== */
+
+/* 記事全体のコンテナ */
+.gym-article-container {
+    background-color: #1a1a1a; /* 少しだけ明るい黒 */
+    padding: 30px;
+    border-radius: 4px;
+}
+
+/* 記事タイトル */
+.gym-article-title {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+/* 日付などのメタ情報 */
+.gym-article-meta {
+    font-family: 'Oswald', sans-serif;
+    color: #aaa;
+}
+.gym-article-date i {
+    color: #eaff00;
+}
+
+/* 本文のデザイン調整 */
+.gym-article-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #ddd;
+}
+.gym-article-content p {
+    margin-bottom: 20px;
+}
+.gym-article-content h2, 
+.gym-article-content h3 {
+    color: #fff;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    border-left: 5px solid #eaff00; /* ジムらしい見出し線 */
+    padding-left: 15px;
+}
+.gym-article-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+    .gym-article-container {
+        padding: 15px; /* スマホでは余白を減らす */
+    }
+    .gym-article-title {
+        font-size: 1.5rem;
+    }
+}
+/* ========================
+   アニメーションと動きの追加
+   ======================== */
+
+/* --- 1. トップページ：記事にホバーした時の動き --- */
+
+/* お知らせ・プログラムのリスト */
+.gym-news-item, 
+.gym-program-item {
+    transition: all 0.3s ease; /* 0.3秒かけて滑らかに変化 */
+    border-radius: 4px;
+}
+
+.gym-news-item:hover, 
+.gym-program-item:hover {
+    background-color: #222; /* 背景を少し明るく */
+    transform: translateX(10px); /* 右にシュッと動く */
+    border-left: 3px solid #eaff00; /* 左に黄色の線が出る */
+    padding-left: 10px; /* 線が出た分、文字をずらす */
+}
+
+/* キャンペーンの画像 */
+.gym-campaign-item {
+    transition: all 0.3s ease;
+}
+.gym-campaign-item:hover {
+    transform: translateY(-5px); /* ふわっと浮き上がる */
+    box-shadow: 0 10px 20px rgba(234, 255, 0, 0.1); /* 黄色い影が出る */
+}
+
+/* 画像自体のズーム効果 */
+.gym-campaign-thumb, 
+.gym-program-thumb {
+    overflow: hidden; /* はみ出た部分を隠す */
+}
+.gym-campaign-thumb img, 
+.gym-program-thumb img {
+    transition: transform 0.5s ease;
+}
+.gym-campaign-item:hover img, 
+.gym-program-item:hover img {
+    transform: scale(1.1); /* 画像がジワッと拡大する */
+}
+
+
+/* --- 2. 詳細ページ：画像の出現アニメーション --- */
+
+/* 画像を囲む枠 */
+.gym-article-thumb {
+    overflow: hidden;
+    opacity: 0; /* 最初は隠しておく */
+    animation: gymFadeInUp 1s forwards; /* 下のアニメーションを実行 */
+}
+
+/* 画像自体 */
+.gym-article-thumb img {
+    transition: transform 0.6s ease;
+}
+.gym-article-thumb:hover img {
+    transform: scale(1.05); /* カーソルを乗せると少し拡大 */
+}
+
+/* 実行するアニメーション（下からフワッと） */
+@keyframes gymFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px); /* 30px下にいる */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* 元の位置に戻る */
+    }
+}
+/* ========================
+   UX向上：カード全体をクリック可能にする
+   ======================== */
+
+/* リンクを広げるための基準点を作る */
+.gym-news-item,       /* TOPページのお知らせ */
+.gym-program-item,    /* TOPページのプログラム */
+.gym-campaign-item,   /* TOPページのキャンペーン */
+.gym-news-card,       /* 一覧ページのカード */
+.gym-course-card {    /* コースのカード */
+    position: relative;
+    cursor: pointer; /* カーソルを指マークに */
+}
+
+/* リンクエリアをカードいっぱいに広げる（疑似要素） */
+.gym-news-item a::after,
+.gym-program-item a::after,
+.gym-campaign-item a::after,
+.gym-news-card a::after,
+.gym-course-card a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ホバー時の挙動を少しリッチに */
+.gym-news-card:hover {
+    background-color: #222; /* 背景を少し明るく */
+    transition: 0.3s;
+}
+/* ========================
+   お問い合わせフォーム（CONTACT）の最終調整
+   ======================== */
+
+.gym-contact-form {
+    background-color: #111; /* 背景を少し濃く */
+    padding: 50px; /* 余白を広げてリッチに */
+    border-radius: 4px;
+    border: 1px solid #333;
+    border-top: 5px solid #eaff00;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* 影をつけて浮き上がらせる */
+}
+
+/* 入力欄のデザイン */
+.gym-input {
+    background-color: #000 !important;
+    border: 1px solid #444 !important; /* 枠線を少し明るく */
+    color: #fff !important;
+    border-radius: 4px !important; /* 角を少しだけ丸く */
+    padding: 25px 15px !important; /* 入力エリアの高さを広げる */
+    font-size: 1rem;
+}
+
+.gym-input:focus {
+    border-color: #eaff00 !important;
+    background-color: #000 !important;
+    box-shadow: 0 0 10px rgba(234, 255, 0, 0.2) !important; /* 光るエフェクト */
+}
+
+/* プレースホルダー（入力前の文字）の色 */
+.gym-input::placeholder {
+    color: #888;
+}
+
+/* 送信ボタン */
+.gym-btn-submit {
+    background-color: #eaff00;
+    color: #000;
+    font-weight: 800; /* 文字を太く */
+    padding: 15px 80px; /* ボタンを大きく */
+    border-radius: 50px; /* 完全に丸く */
+    font-size: 1.2rem;
+    transition: 0.3s;
+    border: none;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.gym-btn-submit:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-3px); /* 押すときに少し浮く */
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 768px) {
+    .gym-contact-form {
+        padding: 20px; /* スマホでは余白を減らす */
+    }
+    .gym-btn-submit {
+        width: 100%; /* スマホではボタンを幅いっぱいに */
+    }
+}
+/* ========================
+   特設ページ（LP）のデザイン
+   ======================== */
+
+.gym-lp-section {
+    background-color: #000;
+    padding: 80px 0;
+    color: #fff;
+}
+
+/* キャッチコピー */
+.gym-lp-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+.gym-lp-text {
+    font-size: 1.1rem;
+    color: #ccc;
+    line-height: 2;
+}
+
+/* 特典ボックス */
+.gym-lp-box {
+    background: #1a1a1a;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #333;
+    height: 100%;
+}
+.gym-lp-icon {
+    font-size: 3rem;
+    color: #eaff00;
+    margin-bottom: 20px;
+}
+.gym-lp-box-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* 料金表 */
+.gym-price-table th, 
+.gym-price-table td {
+    vertical-align: middle;
+}
+/* ========================
+   スクロール位置の調整（ヘッダー被り防止）
+   ======================== */
+html {
+    scroll-behavior: smooth; /* スムーズにスクロール */
+}
+
+/* #contact などのリンク先に飛んだ時、ヘッダー分（100px）ずらす */
+#contact,
+#campaign,
+#program {
+    scroll-margin-top: 100px; 
+}
+/* ========================
+   プログラム特設ページのデザイン
+   ======================== */
+
+.gym-program-row {
+    background-color: #111;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.gym-program-title {
+    font-family: 'Oswald', sans-serif;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.gym-program-cat {
+    color: #eaff00;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.gym-program-desc {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.gym-program-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.gym-program-points li {
+    color: #fff;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* スケジュール表 */
+.gym-schedule-table th {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+}
+.gym-schedule-table td {
+    vertical-align: middle !important;
+    height: 80px;
+}
+.text-small {
+    font-size: 0.75rem;
+}
+/* ========================
+   ヘッダーの配置・バランス最終調整
+   ======================== */
+
+.gym-header {
+    background-color: #000;
+    border-bottom: 1px solid #333;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    top: 0;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    
+    /* ★ここがポイント！左右に余白をたっぷりとる */
+    padding: 0 5%; /* 画面幅の5%分、左右に隙間を作る */
+}
+
+/* 中身のコンテナを画面いっぱいに広げる */
+.header_container {
+    width: 100%;
+}
+
+/* ナビゲーションバーの設定 */
+.gym-header .navbar {
+    width: 100%;
+    padding: 0;
+}
+
+/* ロゴの調整 */
+.gym-logo-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    font-style: italic;
+    border: 3px solid #fff;
+    padding: 4px 15px; 
+    line-height: 1;
+    display: inline-block;
+    transition: 0.3s;
+    /* ロゴ周りの微調整 */
+    white-space: nowrap; /* 折り返し防止 */
+}
+.gym-logo-text:hover {
+    color: #000;
+    background-color: #eaff00;
+    border-color: #eaff00;
+    text-decoration: none;
+}
+
+/* メニューを右側に寄せる魔法 */
+.collapse.navbar-collapse {
+    justify-content: flex-end; /* 中身を右寄せに */
+}
+
+/* メニュー項目（aタグ）の調整 */
+.main_nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    margin-left: 40px; /* メニュー同士の間隔を少し広げて優雅に */
+}
+
+/* 最後のメニュー（キャンペーン）の右余白はゼロに */
+.nav-item:last-child {
+    margin-right: 0;
+}
+
+.gym-nav-link {
+    color: #fff !important;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 0 !important;
+    transition: 0.3s;
+    line-height: 1.2;
+}
+.gym-nav-link:hover {
+    color: #eaff00 !important;
+    transform: translateY(-2px);
+}
+.gym-nav-link p {
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-bottom: 0;
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: normal;
+    margin-top: 2px;
+}
+.gym-nav-link:hover p {
+    color: #eaff00;
+}
+/* ========================
+   トップへ戻るボタン
+   ======================== */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #eaff00; /* 黄色 */
+    color: #000;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%; /* まんまる */
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    opacity: 0.8;
+}
+.back-to-top:hover {
+    transform: translateY(-5px);
+    opacity: 1;
+}
+/* ========================
+   フッター最終調整
+   ======================== */
+
+.gym-footer {
+    background-color: #000;
+    color: #fff;
+    padding-top: 80px;
+    padding-bottom: 20px;
+    border-top: 5px solid #eaff00;
+}
+
+/* ロゴのサイズ調整 */
+.footer_col .gym-logo-text {
+    font-size: 2.5rem; /* 少し大きくして存在感を出す */
+    display: inline-block;
+    border: 2px solid #fff;
+    padding: 5px 15px;
+    margin-bottom: 20px;
+}
+
+/* タイトル（CONTACT & ACCESS） */
+.footer_title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* アイコン周り */
+.gym-icon-small {
+    width: 25px;
+    text-align: center;
+}
+.gym-icon-small i {
+    font-size: 1.2rem;
+}
+/* ========================
+   全体レイアウトの余白調整（高級感アップ）
+   ======================== */
+
+/* すべてのセクションの上下にたっぷりと余白を入れる */
+.gym-section {
+    padding-top: 50px;    /* 上の隙間 */
+    padding-bottom: 50px; /* 下の隙間 */
+}
+
+/* お問い合わせ（CONTACT）の下は特に広く */
+/* これでフッターとの境界線（黄色い線）までに余裕ができる */
+#contact.gym-section {
+    padding-bottom: 120px;
+}
+
+/* フッター自体の上の余白も確保 */
+.gym-footer {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    margin-top: 0; /* 念のためマージンはリセット */
+}
+
+
+/* --- スマホ対応（スマホでは少し詰めないと間延びするので調整） --- */
+@media screen and (max-width: 768px) {
+    .gym-section {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    #contact.gym-section {
+        padding-bottom: 80px;
+    }
+    .gym-footer {
+        padding-top: 50px;
+    }
+}
+/* ========================
+   全体レイアウトの余白調整（高級感アップ）
+   ======================== */
+
+/* すべてのセクションの上下にたっぷりと余白を入れる */
+.gym-section {
+    padding-top: 100px;    /* 上の隙間 */
+    padding-bottom: 100px; /* 下の隙間 */
+}
+
+/* お問い合わせ（CONTACT）の下は特に広く */
+/* これでフッターとの境界線（黄色い線）までに余裕ができる */
+#contact.gym-section {
+    padding-bottom: 120px;
+}
+
+/* フッター自体の上の余白も確保 */
+.gym-footer {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    margin-top: 0; /* 念のためマージンはリセット */
+}
+
+
+/* --- スマホ対応（スマホでは少し詰めないと間延びするので調整） --- */
+@media screen and (max-width: 768px) {
+    .gym-section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    #contact.gym-section {
+        padding-bottom: 80px;
+    }
+    .gym-footer {
+        padding-top: 50px;
+    }
+}
+/* ========================
+   ボタン中央寄せの強制修正
+   ======================== */
+
+/* Contact Form 7のボタンを囲んでいるタグを特定して整列 */
+.gym-contact-form .text-center {
+    display: flex;             /* Flexboxを有効化 */
+    justify-content: center;   /* 左右のど真ん中に配置 */
+    align-items: center;       /* 上下のど真ん中に配置 */
+    width: 100%;               /* 幅を最大に */
+}
+
+/* ボタン自体のマージンも調整してズレを防止 */
+.gym-btn-submit {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important; /* ブロック要素にして中央寄せを確実に */
+}/* ========================
+   タイトルのスクロールアニメーション
+   ======================== */
+
+/* アニメーションさせたい要素の初期状態（隠しておく） */
+.gym-animate-title {
+    opacity: 0;
+    transform: translateY(30px); /* 少し下に配置 */
+    transition: all 0.8s ease;   /* 0.8秒かけて動く */
+}
+
+/* 画面に入った時につくクラス（表示させる） */
+.gym-animate-title.is-visible {
+    opacity: 1;
+    transform: translateY(0);    /* 元の位置に戻る */
+}
+/* ========================
+   FV（スライドショー）のボタンのデザイン変更
+   ======================== */
+
+.gym-btn-primary {
+    background-color: #eaff00 !important; /* 背景を蛍光イエローに */
+    color: #000 !important;       /* 文字を黒に */
+    font-weight: 800;             /* 太字 */
+    padding: 15px 50px;           /* ボタンを大きく */
+    border-radius: 50px !important; /* 完全に丸くする */
+    font-size: 1.2rem;
+    transition: 0.3s;             /* アニメーション */
+    border: none;
+    letter-spacing: 2px;          /* 文字間隔を広げる */
+    display: inline-block;
+    text-transform: uppercase;    /* 大文字にする（英語の場合） */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* マウスを乗せた時の動き */
+.gym-btn-primary:hover {
+    background-color: #fff !important; /* 白くなる */
+    color: #000 !important;
+    transform: translateY(-3px);       /* ふわっと浮く */
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4); /* 光る影 */
+    text-decoration: none;
+}
